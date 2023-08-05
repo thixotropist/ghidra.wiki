@@ -11,5 +11,7 @@ Other assumed context:
 * The `master` branch should track Ghidra's home master branch.
 * The `riscv_relocations` branch absorbs and extends https://github.com/NationalSecurityAgency/ghidra/pull/3816.
   * The offered code makes no provision for anything but a 64 bit Little Endian RISCV design.
+  * as of 5 August 2023 the handler for `R_RISCV_GOT_HI20` is incorrect.  This relocation occurs in PIC object files which do not actually
+    contain a GOT section.  Perhaps a reference to shared zero-initialized storage?
 * The RISCV-toolchain is https://github.com/riscv/riscv-gnu-toolchain or something similar, with gcc-12 or better.
 * The base OS for the network appliance is Ubuntu or Fedora, with a 6.3+ Linux kernel
